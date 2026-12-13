@@ -1,31 +1,59 @@
-# Web Hitch — Impressum & Datenschutz
+# Impressum
 
-## Veröffentlichung über GitHub Pages
+Две независимые немецкие страницы для профилей в социальных сетях. Сайт работает без сборки, JavaScript и пакетного менеджера.
 
-1. Erstelle auf GitHub ein neues Repository, z. B. `impressum`.
-2. Lade `index.html` und `webhitch-logo.jpeg` in das Hauptverzeichnis des Repositorys.
-3. Öffne **Settings → Pages**.
-4. Wähle unter **Build and deployment**:
-   - Source: **Deploy from a branch**
-   - Branch: **main**
-   - Folder: **/(root)**
-5. Klicke auf **Save**.
-6. Nach kurzer Zeit ist die Seite unter folgender Adresse erreichbar:
-   `https://DEIN-GITHUB-NAME.github.io/impressum/`
-7. Aktiviere in den Pages-Einstellungen **Enforce HTTPS**, sobald die Option verfügbar ist.
+| Путь | Назначение |
+| --- | --- |
+| `index.html` | Dmytro Rudenko · WebHitch |
+| `mariia/index.html` | Mariia Rudenko |
+| `assets/css/styles.css` | Цвета и размеры в `:root`, общая сетка, адаптивность и печать |
+| `assets/fonts/` | Локальные Inter и Space Grotesk, лицензии SIL OFL 1.1 |
+| `assets/images/` | Логотип, спутник и декоративная волна |
+| `assets/icons/` | Значки вкладок и значок Apple для корневой страницы |
+| `.nojekyll` | Публикация статических файлов без обработки Jekyll |
 
-## Enthalten
+## Локальный просмотр
 
-- responsives Design für Smartphone und Desktop
-- Impressum
-- Datenschutzerklärung
-- Links zu TikTok, Instagram und YouTube
-- keine externen Webfonts
-- kein Analytics- oder Tracking-Code
-- keine eigenen Cookies
-- keine Kontaktformulare
+Откройте любой `index.html` в браузере. Чтобы проверить сайт в подпапке, распакуйте архив в каталог `impressum` и откройте терминал в родительской папке. При наличии Python 3 выполните
 
-## Wichtig
+```sh
+python3 -m http.server 4182 --bind 127.0.0.1
+```
 
-Vor Veröffentlichung bitte Namen, Anschrift, E-Mail und USt-IdNr. noch einmal prüfen.
-Bei späteren Änderungen an Hosting, Analyse, Kontaktformularen, Newsletter, Shop oder eingebetteten Social-Media-Inhalten muss die Datenschutzerklärung angepasst werden.
+Перейдите по адресам [Дмитрия](http://127.0.0.1:4182/impressum/) и [Марии](http://127.0.0.1:4182/impressum/mariia/). Остановите сервер сочетанием Ctrl+C.
+
+## Перед публикацией
+
+- Добавьте Марии второй доступный способ оперативной связи. Проверьте применимые к каждому профилю налоговые реквизиты, статус видеосервиса и редакционную ответственность.
+- Сверьте блок `#datenschutz` с фактической обработкой данных. Публичный репозиторий и его история доступны всем. Директива `noindex` не ограничивает доступ.
+- Проверьте право делиться одним кодом на обеих страницах по [условиям программы для Германии](https://starlink.com/legal/documents/DOC-1882-84808-83?regionCode=DE). При сомнении уберите карточку до уточнения. Не направляйте на неё платный трафик.
+- Основная задача сайта — публикация реквизитов. Соблюдайте [ограничения GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) для коммерческих сайтов.
+
+## Изменение данных
+
+Редактируйте HTML нужного владельца. Сохраните UTF-8. В `.identity` находятся имя и адрес. При смене имени проверьте также `title`, шапку, `#datenschutz` и подвал. В `.contact` замените видимый e-mail и значение после `mailto:`. Аналогично для `tel:` используйте международный формат без пробелов в ссылке.
+
+Для Марии в `mariia/index.html` добавьте второй `div` с `dt` и `dd` в `.contact dl`. В `dt` поставьте «Telefon», в `dd` — ссылку с её номером. Для собственного коммерческого обозначения добавьте пару «Geschäftsbezeichnung» и значение в первый `dl` раздела `.identity`. При получении USt-IdNr. или W-IdNr. добавьте после контактов секцию по структуре `.tax` корневой страницы. Укажите верный тип номера, основание и только собственные данные Марии. Личные Steuer-ID и Steuernummer не размещайте.
+
+Для замены логотипа сохраните утверждённый SVG по пути `assets/images/logo-horizontal-color-dark.svg`. Если изменились пропорции, обновите `width` и `height` у `.brand`. Значки корневой страницы задаются в её `head`. У Марии отдельный `mr.svg`.
+
+## Рекомендации
+
+- В обоих HTML обновляйте адрес в `a.action`. В исходном коде записывайте разделители параметров как `&amp;`. Сохраните `target="_blank"` и `rel="sponsored nofollow noopener noreferrer"`. При смене домена обновите также текст `.sr-only`.
+- Меняйте заголовок, описание и примечание в `article.offer`. Оставляйте видимую маркировку рекламы и объяснение выгоды. Общий рисунок лежит в `assets/images/orbit.svg`, пропорции 2 к 1.
+- Для отключения удалите весь `aside.recommendations` в нужном файле и фразы о коде рекомендации из раздела «Externe Links». Уберите неиспользуемый SVG, если он больше нигде не нужен. Вернуть блок можно из предыдущей версии.
+- Для второй карточки скопируйте `article.offer` внутри `aside`, замените содержимое, ссылку и рисунок. Дайте примечанию новый `id` и поставьте такое же значение в `aria-describedby`. Оставьте `fetchpriority="high"` только у первого рисунка.
+
+## GitHub Pages
+
+1. Распакуйте ZIP. В репозитории [webhitch/impressum](https://github.com/webhitch/impressum) проверьте текущий источник в **Settings → Pages**. Сохранение изменений в публикуемой ветке может сразу обновить сайт.
+2. Загрузите через **Add file → Upload files** содержимое архива в корень ветки публикации. Замените прежние `index.html` и `README.md`. Проверьте, что `.nojekyll` попал в корень, а папка `mariia` соседствует с `assets`. Старый `webhitch-logo.jpeg` больше не используется. Архив, отчёт, скриншоты и исходные документы в репозиторий не добавляйте.
+3. Если публикация ещё не настроена, в **Settings → Pages → Build and deployment** выберите **Deploy from a branch → main → /(root) → Save**. Включите **Enforce HTTPS**, когда опция доступна.
+4. После завершения развёртывания откройте обе страницы без авторизации. В профилях подпишите соответствующую ссылку «Impressum». Для общего перехода к реквизитам и рекомендации подходит «Impressum · Werbung».
+
+| Профиль | Прямая ссылка |
+| --- | --- |
+| Dmytro Rudenko | https://webhitch.github.io/impressum/ |
+| Mariia Rudenko | https://webhitch.github.io/impressum/mariia/ |
+
+Регистр пути важен. Не добавляйте к ссылкам ещё один каталог `impressum`.
